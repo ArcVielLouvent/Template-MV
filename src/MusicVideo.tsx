@@ -22,6 +22,7 @@ export const MusicVideo: React.FC<MusicVideoProps> = ({ durationInSeconds, audio
   const config = resolveConfig(durationInSeconds);
 
   const { fadeInSeconds, fadeOutSeconds } = config.video;
+  const gain = config.audio?.volume ?? 1;
 
   // Fade dari/ke hitam untuk gambar
   const blackout = interpolate(
@@ -33,6 +34,7 @@ export const MusicVideo: React.FC<MusicVideoProps> = ({ durationInSeconds, audio
 
   // Fade audio dengan kurva yang sama
   const volume = (f: number) =>
+    gain *
     interpolate(
       f,
       [0, fadeInSeconds * fps, durationInFrames - fadeOutSeconds * fps, durationInFrames],

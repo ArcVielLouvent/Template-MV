@@ -18,6 +18,8 @@ export type RawConfig = {
     cover: string;
     audio: string;
   };
+  /** Opsional. volume 0 sampai 1 (default 1). Turunkan sedikit (mis. 0.9) bila true peak terlalu tinggi. */
+  audio?: { volume?: number };
   title: string;
   subtitle: string;
   phases: { time: string; name: string }[];
@@ -89,6 +91,10 @@ export const resolveConfig = (
   if (!cfg.title?.trim()) throw new Error('config.json: "title" tidak boleh kosong.');
   if (!cfg.assets?.cover) throw new Error('config.json: "assets.cover" wajib diisi.');
   if (!cfg.assets?.audio) throw new Error('config.json: "assets.audio" wajib diisi.');
+  const vol = cfg.audio?.volume;
+  if (vol !== undefined && (typeof vol !== "number" || vol < 0 || vol > 1)) {
+    throw new Error('config.json: "audio.volume" harus angka antara 0 dan 1.');
+  }
   if (!Array.isArray(cfg.phases) || cfg.phases.length === 0) {
     throw new Error('config.json: "phases" minimal berisi satu fase.');
   }
