@@ -1,0 +1,91 @@
+name: Render Music Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      output_name:
+        description: "Nama file output (tanpa ekstensi)"
+        required: false
+        default: "video"
+      publish_release:
+        description: "Unggah juga ke GitHub Release (berguna untuk file besar)"
+        type: boolean
+        required: false
+        default: false
+  push:
+    branches: [main]
+    paths:
+      - "config.json"
+      - "public/**"
+      - "src/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: render-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    env:
+      OUTPUT_NAME: ${{ github.event.inputs.output_name || 'video' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install system libraries for headless Chrome
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libnss3 libdbus-1-3 libatk1.0-0 libatk-bridge2.0-0 libgbm-dev \
+            libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 \
+            libxdamage1 libcups2 libpango-1.0-0 libcairo2
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate config.json and assets
+        run: npm run validate
+
+      - name: Render video (1080p, 30fps)
+        run: |
+          mkdir -p out
+          npx remotion render MusicVideo "out/${OUTPUT_NAME}.mp4" \
+            --codec=h264 --crf=18 --pixel-format=yuv420p \
+            --audio-codec=aac --audio-bitrate=320k \
+            --concurrency=100%
+
+      - name: Preview frame
+        run: npx remotion still MusicVideo "out/${OUTPUT_NAME}-preview.png" --frame=450
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.OUTPUT_NAME }}
+          path: |
+            out/${{ env.OUTPUT_NAME }}.mp4
+            out/${{ env.OUTPUT_NAME }}-preview.png
+          retention-days: 14
+          if-no-files-found: error
+
+      - name: Publish to GitHub Release
+        if: ${{ github.event.inputs.publish_release == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="render-$(date -u +%Y%m%d-%H%M%S)"
+          gh release create "$TAG" "out/${OUTPUT_NAME}.mp4" \
+            --title "Render $TAG" \
+            --notes "Dirender dari commit ${GITHUB_SHA::7}"

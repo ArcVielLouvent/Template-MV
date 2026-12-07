@@ -1,0 +1,26 @@
+{
+  "name": "cinematic-music-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Template video musik orkestra sinematik 1080p30 berbasis Remotion, dikendalikan sepenuhnya oleh config.json",
+  "scripts": {
+    "start": "remotion studio",
+    "validate": "tsx scripts/validate.ts",
+    "still": "remotion still MusicVideo out/preview.png --frame=450",
+    "render": "npm run validate && remotion render MusicVideo out/video.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=320k",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "@remotion/google-fonts": "4.0.548",
+    "@remotion/media-utils": "4.0.548",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "tsx": "4.19.2",
+    "typescript": "5.6.3"
+  }
+}

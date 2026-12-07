@@ -1,0 +1,45 @@
+{
+  "video": {
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "durationInSeconds": null,
+    "fadeInSeconds": 2.5,
+    "fadeOutSeconds": 4
+  },
+
+  "assets": {
+    "cover": "cover.png",
+    "audio": "audio.mp3"
+  },
+
+  "title": "Final Stand",
+  "subtitle": "Cinematic Orchestral  /  Epic Battle Theme",
+
+  "phases": [
+    { "time": "00:00", "name": "The Quiet Before" },
+    { "time": "00:55", "name": "Banners Rise" },
+    { "time": "01:35", "name": "A Broken Breath" },
+    { "time": "01:50", "name": "Hold the Line" },
+    { "time": "02:45", "name": "Embers" }
+  ],
+
+  "microLore": [
+    { "start": "00:10", "end": "00:26", "text": "The banners fell, but no one left the field." },
+    { "start": "01:05", "end": "01:22", "text": "Snow remembers every name the war forgot." },
+    { "start": "01:38", "end": "01:49", "text": "Somewhere, a single horn drew breath." },
+    { "start": "02:12", "end": "02:32", "text": "They held the line until the line was all that remained." },
+    { "start": "02:48", "end": "02:57", "text": "And from the embers, a quiet vow." }
+  ],
+
+  "style": {
+    "accentColor": "#d9b878",
+    "textColor": "#f3ead8",
+    "zoomFrom": 1,
+    "zoomTo": 1.06,
+    "particleCount": 70,
+    "particleOpacity": 1,
+    "darkness": 0.38,
+    "waveformOpacity": 0.6
+  }
+}
