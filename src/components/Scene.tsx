@@ -16,9 +16,9 @@ export const sceneDefaults = {
   swayX: 0,
   swayY: 0,
   pushIn: 0.05,
-  fogOpacity: 0.6,
+  fogOpacity: 0.65,
   dustOpacity: 1,
-  rippleStrength: 5,
+  rippleStrength: 14,
   grain: 0.08,
 };
 
@@ -127,9 +127,9 @@ export const Scene: React.FC<{ config: ResolvedConfig }> = ({ config }) => {
   const src = (n: string) => staticFile(`${d}/${n}`);
 
   // Riak air: frekuensi noise "bernapas" pelan, tersapu dalam arah horizontal.
-  const bfx = 0.0055 + 0.0009 * Math.sin(t * 0.55);
-  const bfy = 0.05 + 0.009 * Math.sin(t * 0.8 + 1.2);
-  const scaleD = s.rippleStrength * (0.8 + 0.2 * Math.sin(t * 1.3));
+  const bfx = 0.011 + 0.003 * Math.sin(t * 1.1);
+  const bfy = 0.07 + 0.018 * Math.sin(t * 1.6 + 1.2);
+  const scaleD = s.rippleStrength * (0.75 + 0.25 * Math.sin(t * 2.1));
   const maskUrl = `url(${src("water_mask.png")})`;
 
   const base: React.CSSProperties = {
@@ -168,11 +168,12 @@ export const Scene: React.FC<{ config: ResolvedConfig }> = ({ config }) => {
         </div>
       </div>
 
-      <FogBand tex="fog_a.png" speed={9} top={330} height={420} opacity={s.fogOpacity * 0.8} tint="#b9d4cc" f={0.15} cam={cam} size={2300} />
-      <FogBand tex="fog_b.png" speed={-14} top={470} height={400} opacity={s.fogOpacity} tint="#c6dcd4" f={0.4} cam={cam} size={2000} from={400} />
+      <FogBand tex="fog_a.png" speed={22} top={150} height={420} opacity={s.fogOpacity * 0.55} tint="#c9e0d8" f={0.1} cam={cam} size={2300} from={1200} />
+      <FogBand tex="fog_a.png" speed={30} top={330} height={420} opacity={s.fogOpacity * 0.9} tint="#b9d4cc" f={0.15} cam={cam} size={2300} />
+      <FogBand tex="fog_b.png" speed={-42} top={470} height={400} opacity={s.fogOpacity} tint="#c6dcd4" f={0.4} cam={cam} size={2000} from={400} />
       <Dust cam={cam} W={width} H={height} />
       {/* kabut rendah di atas genangan */}
-      <FogBand tex="fog_a.png" speed={-22} top={720} height={300} opacity={s.fogOpacity * 0.7} tint="#cfe2da" f={1} cam={cam} size={2600} from={900} />
+      <FogBand tex="fog_a.png" speed={-58} top={720} height={300} opacity={s.fogOpacity * 0.7} tint="#cfe2da" f={1} cam={cam} size={2600} from={900} />
     </AbsoluteFill>
   );
 };
