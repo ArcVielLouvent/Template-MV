@@ -20,6 +20,20 @@ export type RawConfig = {
   };
   /** Opsional. volume 0 sampai 1 (default 1). Turunkan sedikit (mis. 0.9) bila true peak terlalu tinggi. */
   audio?: { volume?: number };
+  /** Opsional. Bila ada, video memakai adegan paralaks kedalaman (lihat src/components/Scene.tsx) menggantikan Background/Particles. */
+  scene?: {
+    dir?: string;
+    letterboxTop?: number;
+    letterboxBottom?: number;
+    offsetY?: number;
+    swayX?: number;
+    swayY?: number;
+    pushIn?: number;
+    fogOpacity?: number;
+    dustOpacity?: number;
+    rippleStrength?: number;
+    grain?: number;
+  };
   title: string;
   subtitle: string;
   phases: { time: string; name: string }[];

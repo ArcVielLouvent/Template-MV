@@ -5,7 +5,7 @@
     "height": 1080,
     "durationInSeconds": null,
     "fadeInSeconds": 2.5,
-    "fadeOutSeconds": 4
+    "fadeOutSeconds": 6
   },
   "assets": {
     "cover": "cover.png",
@@ -14,60 +14,55 @@
   "audio": {
     "volume": 0.9
   },
-  "title": "Final Stand",
-  "subtitle": "Emotional Cinematic  /  Piano & Violin",
+  "title": "Bittersweet Path",
+  "subtitle": "Emotional Cinematic  /  Piano, Strings & Synth",
   "phases": [
     {
       "time": "00:00",
-      "name": "The Quiet After"
+      "name": "The Quiet Hall"
     },
     {
-      "time": "00:24",
-      "name": "Memory Rises"
+      "time": "00:32",
+      "name": "First Light"
     },
     {
-      "time": "00:52",
-      "name": "The Long March"
+      "time": "01:36",
+      "name": "Hollow Air"
     },
     {
-      "time": "02:00",
-      "name": "Hold the Line"
+      "time": "02:28",
+      "name": "The Last Light"
     },
     {
-      "time": "02:46",
-      "name": "Embers"
+      "time": "03:01",
+      "name": "Afterglow"
     }
   ],
   "microLore": [
     {
-      "start": "00:06",
-      "end": "00:20",
-      "text": "The banners fell, but no one left the field."
+      "start": "00:08",
+      "end": "00:24",
+      "text": "Some halls keep the light long after the roof is gone."
     },
     {
-      "start": "00:30",
-      "end": "00:47",
-      "text": "Snow remembers every name the war forgot."
+      "start": "00:40",
+      "end": "00:58",
+      "text": "She walked on, carrying the only flame left."
     },
     {
-      "start": "01:10",
-      "end": "01:28",
-      "text": "Drums rolled down the ridge. She did not turn away."
+      "start": "01:42",
+      "end": "02:00",
+      "text": "In the hush, the dust remembered the sun."
     },
     {
-      "start": "01:40",
-      "end": "01:56",
-      "text": "Somewhere, a violin remembered the song."
+      "start": "02:34",
+      "end": "02:52",
+      "text": "Every step was a small, stubborn hope."
     },
     {
-      "start": "02:10",
-      "end": "02:34",
-      "text": "They stood until standing was all that remained."
-    },
-    {
-      "start": "02:50",
-      "end": "02:58",
-      "text": "And from the embers, a quiet vow."
+      "start": "03:06",
+      "end": "03:18",
+      "text": "And the quiet stayed, kind and unafraid."
     }
   ],
   "style": {
@@ -75,9 +70,12 @@
     "textColor": "#f3ead8",
     "zoomFrom": 1,
     "zoomTo": 1.06,
-    "particleCount": 45,
+    "particleCount": 0,
     "particleOpacity": 0.8,
     "darkness": 0.38,
     "waveformOpacity": 0.6
+  },
+  "scene": {
+    "dir": "scene"
   }
 }

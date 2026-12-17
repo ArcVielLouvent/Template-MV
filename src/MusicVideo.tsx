@@ -3,6 +3,8 @@ import { AbsoluteFill, Html5Audio, interpolate, staticFile, useCurrentFrame, use
 import { resolveConfig } from "./config";
 import { Background } from "./components/Background";
 import { Particles } from "./components/Particles";
+import { Scene } from "./components/Scene";
+import { Cinema } from "./components/Cinema";
 import { TitleBlock } from "./components/TitleBlock";
 import { MicroLore } from "./components/MicroLore";
 import { Waveform } from "./components/Waveform";
@@ -44,8 +46,17 @@ export const MusicVideo: React.FC<MusicVideoProps> = ({ durationInSeconds, audio
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
-      <Background config={config} />
-      <Particles config={config} />
+      {config.scene ? (
+        <>
+          <Scene config={config} />
+          <Cinema config={config} />
+        </>
+      ) : (
+        <>
+          <Background config={config} />
+          <Particles config={config} />
+        </>
+      )}
       <MicroLore config={config} />
       <TitleBlock config={config} />
       <Waveform config={config} audioDurationInSeconds={audioDurationInSeconds} />
