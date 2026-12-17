@@ -1,0 +1,17 @@
+name: Cleanup old branches (one-off)
+on:
+  push:
+    paths: ['.github/workflows/cleanup-branches.yml']
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Delete stale branches
+        run: |
+          for b in bittersweet-path cover-art-gen cover-art-out cover-art-out-depth cover-art-out-scenery-202 cover-art-out-scenery-404 cover-art-out-scenery-606 cover-art-out-traveler-101 cover-art-out-traveler-303 cover-art-out-traveler-505 preview-out-bittersweet; do
+            git push origin --delete "$b" || echo "skip $b"
+          done
+          git ls-remote --heads origin
