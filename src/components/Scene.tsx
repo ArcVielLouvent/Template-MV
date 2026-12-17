@@ -16,9 +16,9 @@ export const sceneDefaults = {
   swayX: 0,
   swayY: 0,
   pushIn: 0.05,
-  fogOpacity: 0.38,
+  fogOpacity: 0.6,
   dustOpacity: 1,
-  rippleStrength: 6,
+  rippleStrength: 5,
   grain: 0.08,
 };
 
@@ -54,7 +54,8 @@ const Dust: React.FC<{ cam: ReturnType<typeof useCamera>; W: number; H: number }
   const { t, s } = cam;
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      {(motes as Mote[]).map((m, i) => {
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
+      {(motes as Mote[]).filter((_, i) => i % 5 !== 0).map((m, i) => {
         const f = 0.25 + 0.75 * m.z;
         const scale = 1.07 + s.pushIn * cam.progress * (0.35 + 0.65 * f);
         // posisi dalam ruang layer, lalu transformasi kamera yang sama dengan layer
@@ -63,15 +64,16 @@ const Dust: React.FC<{ cam: ReturnType<typeof useCamera>; W: number; H: number }
         const x = (lx - W / 2) * scale + W / 2 - cam.sx * f;
         const y = (ly - H / 2) * scale + H / 2 + s.offsetY - cam.sy * f;
         const tw = 0.5 + 0.5 * Math.sin(t * 0.9 * m.sp + m.ph * 3);
-        const o = m.a * (0.35 + 0.65 * tw) * s.dustOpacity;
-        const r = m.r * 1.5 * (0.9 + 0.3 * m.z) * scale;
+        const o = Math.min(1, m.a * 1.5 * (0.4 + 0.6 * tw) * s.dustOpacity);
+        const r = m.r * 0.85 * (0.9 + 0.3 * m.z) * scale;
         return (
           <g key={i}>
-            <circle cx={x} cy={y} r={r * 3.2} fill="#fff1d2" opacity={o * 0.16} />
+            <circle cx={x} cy={y} r={r * 2.4} fill="#fff1d2" opacity={o * 0.12} />
             <circle cx={x} cy={y} r={r} fill="#fff6e2" opacity={o} />
           </g>
         );
       })}
+      </svg>
     </AbsoluteFill>
   );
 };

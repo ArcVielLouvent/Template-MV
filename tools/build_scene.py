@@ -47,7 +47,7 @@ polys = [
 for p in polys:
     cv2.fillPoly(water, [np.array(p, np.int32)], 255)
 water = cv2.GaussianBlur(water, (0, 0), 6)
-cv2.imwrite(f"{out}/water_mask.png", water)
+cv2.imwrite(f"{out}/water_mask.png", np.dstack([np.full_like(water, 255)] * 3 + [water]))
 
 # Mask sinar: poligon tangan x kecerahan lokal
 gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
